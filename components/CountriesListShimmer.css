@@ -1,0 +1,69 @@
+/* ==========================================================================
+   1. LOCAL SKELETON VARIABLES (Scoped directly to card container components)
+   ========================================================================== */
+.shimmer-card {
+    height: 338px;
+    background-color: var(--elements-color);
+    overflow: hidden; /* Keeps the moving shine inside the card bounds */
+    
+    /* Default theme colors fallback */
+    --shimmer-bg: hsl(0, 0%, 88%);
+    --shimmer-shine: hsl(0, 0%, 95%);
+}
+
+/* Switches cleanly if ANY parent container (.root, body, main) has .dark */
+.dark .shimmer-card {
+    --shimmer-bg: hsl(207, 26%, 17%);
+    --shimmer-shine: hsl(209, 23%, 22%);
+}
+
+/* ==========================================================================
+   2. REUSABLE ANIMATED LINE HOOKS
+   ========================================================================== */
+.shimmer-card .flag-container,
+.shimmer-card .card-title,
+.shimmer-card p {
+    background: linear-gradient(
+        90deg,
+        var(--shimmer-bg) 25%,
+        var(--shimmer-shine) 50%,
+        var(--shimmer-bg) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-animation 1.5s infinite linear;
+}
+
+/* ==========================================================================
+   3. GEOMETRIC DIMENSIONS & SPACING MATCHERS
+   ========================================================================== */
+.shimmer-card .flag-container {
+    height: 160px; 
+}
+
+.shimmer-card .card-title {
+    height: 32px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.shimmer-card p {
+    height: 22px;
+    border-radius: 4px;
+    margin-block: 8px;
+}
+
+.shimmer-card p:last-child {
+    width: 60%; /* Staggers lines naturally so it mimics description blocks */
+}
+
+/* ==========================================================================
+   4. INFINITE MOTION KEYFRAMES
+   ========================================================================== */
+@keyframes shimmer-animation {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}

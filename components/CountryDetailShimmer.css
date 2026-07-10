@@ -1,0 +1,131 @@
+/* ==========================================================================
+   1. LOCAL SHIMMER VARIABLES (Adapts cleanly to global theme)
+   ========================================================================== */
+.country-details.shimmer {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  margin-top: 60px;
+  
+  /* Fallback values that use your new global --elements-color if needed */
+  --shimmer-base: hsl(0, 0%, 88%);
+  --shimmer-shine: hsl(0, 0%, 94%);
+}
+
+/* Automatically switches when parent has .dark */
+main.dark .country-details.shimmer {
+  --shimmer-base: hsl(207, 26%, 17%);
+  --shimmer-shine: hsl(209, 23%, 22%);
+}
+
+/* ==========================================================================
+   2. LAYOUT STRUCTURE & SKELETON GEOMETRY
+   ========================================================================== */
+.shimmer .flag {
+  width: 40%;
+  height: 330px; 
+  border-radius: 4px;
+}
+
+.details-text-container {
+  flex-grow: 1;
+}
+
+.shimmer .title {
+  width: 50%;
+  height: 36px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+}
+
+.shimmer .details-text {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.shimmer .left-column,
+.shimmer .right-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shimmer p {
+  height: 22px;
+  border-radius: 4px;
+  width: 85%;
+}
+
+/* Stagger line widths for a realistic look */
+.shimmer p:nth-child(even) {
+  width: 70%;
+}
+.shimmer p:last-child {
+  width: 55%;
+}
+
+/* Border Countries Section */
+.border-countries-shimmer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.border-label {
+  width: 120px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+.border-btn {
+  width: 80px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   3. RESPONSIVE BREAKPOINTS (940px)
+   ========================================================================== */
+@media (max-width: 940px) {
+  .country-details.shimmer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  .shimmer .flag {
+    width: 100%;
+    max-width: 450px;
+    height: 280px;
+  }
+  .shimmer .details-text {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* ==========================================================================
+   4. ANIMATION ENGINE & REUSABLE GRADIENT
+   ========================================================================== */
+.shimmer .flag, 
+.shimmer .title, 
+.shimmer p,
+.border-label,
+.border-btn {
+  /* Combined your light/dark rules into one single dynamic rule! */
+  background: linear-gradient(
+    90deg, 
+    var(--shimmer-base) 25%, 
+    var(--shimmer-shine) 50%, 
+    var(--shimmer-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: loadingShimmer 1.5s infinite linear;
+  -webkit-animation: loadingShimmer 1.5s infinite linear;
+}
+
+@keyframes loadingShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
